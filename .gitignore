@@ -21,3 +21,4 @@ vendor/
 .history/
 
 *.log
+.env
