@@ -1,9 +1,11 @@
 package main
 
 import (
-	"context"
+	piece "game-service/cmd/api/handler"
 	"game-service/configuration"
+	pieceRepository "game-service/pkg/repository/piece"
 	"game-service/pkg/repository/postgresql"
+	pieceService "game-service/pkg/service/piece"
 	"log"
 
 	"github.com/gin-gonic/gin"
@@ -23,9 +25,16 @@ func main() {
 		log.Fatal(err.Error())
 	}
 
-	client.Ping(context.Background())
-
 	router := gin.Default()
+
+	pieceRepository := pieceRepository.NewRepository(client)
+
+	pieceService := pieceService.NewService(pieceRepository)
+
+	pieceHandler := piece.NewHandler(pieceService)
+
+	router.GET("/piece", pieceHandler.GetAllByUserId)
+	router.POST("/piece", pieceHandler.Create)
 
 	router.Run(":" + config.Port())
 }

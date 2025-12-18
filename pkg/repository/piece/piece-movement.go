@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"game-service/pkg/domain"
 	"game-service/pkg/port"
+
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -36,8 +37,6 @@ func (r *Repository) FindAllByUserId(ctx context.Context, filter *domain.GetPiec
 				capture,
 				createdat
 	from 		find_pieces_movement($1, $2, $3, $4, $5);`
-
-	fmt.Printf("Query: %s\n", query)
 
 	rows, err := r.DB.Query(ctx, query,
 		filter.UserId,
@@ -101,7 +100,7 @@ func (r *Repository) Insert(ctx context.Context, piece *domain.CreatePieceMoveme
 		piece.OpponentPieceId,
 		piece.Capture)
 
-	fmt.Printf("Tag: %s\n", tag)
+	fmt.Printf("insert tag: %s\n", tag)
 
 	if err != nil {
 		return domain.NewInternalError(domain.ErrCodeInsertPiece, err)
